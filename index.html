@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10251f"><title>TryggTallrik – allergenskanner</title>
+<style>
+:root{--ink:#17231f;--muted:#66736d;--bg:#f4f6f1;--card:#fff;--line:#e1e8e1;--green:#147d52;--yellow:#a96800;--red:#b42332;--deep:#10251f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100dvh;padding-bottom:90px}.top{background:var(--deep);color:#fff;padding:22px 20px 20px;border-radius:0 0 24px 24px}.brand{font-weight:800;font-size:21px;letter-spacing:-.4px}.brand span{color:#9fe0b8}.sub{color:#c8d6cf;font-size:13px;margin-top:3px}.tabs{display:flex;gap:8px;margin-top:20px}.tab{border:1px solid #53675e;background:transparent;color:#dce8e1;border-radius:99px;padding:9px 16px;font-weight:650}.tab.active{background:#e5f4e9;color:#123b2b;border-color:#e5f4e9}.page{padding:20px}.view{display:none}.view.active{display:block}.h{font-size:23px;letter-spacing:-.5px;margin:2px 0 5px}.muted{color:var(--muted);font-size:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 3px 14px #183a2110}.scanbox{background:#e8f1e9;border:1px dashed #91b49b;border-radius:20px;padding:22px;text-align:center}.scanicon{font-size:40px}.primary{background:#126b49;color:white;border:0;border-radius:13px;padding:13px 18px;font-weight:750;width:100%;margin-top:12px}.secondary{background:white;color:#1b5038;border:1px solid #b8d2c1;border-radius:12px;padding:11px 14px;font-weight:700}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.row input{flex:1}.field{width:100%;padding:12px 13px;border:1px solid #cbd6ce;border-radius:12px;background:white}.camera{width:100%;max-height:300px;object-fit:cover;background:#17231f;border-radius:15px;display:none;margin-top:12px}.small{font-size:12px;color:var(--muted)}.safety{border-radius:16px;padding:17px;margin:14px 0;font-weight:700}.safety.red{background:#fde9eb;color:#8f1725;border:1px solid #f2b9c0}.safety.yellow{background:#fff3d8;color:#805000;border:1px solid #f0d18a}.safety.green{background:#e3f5e9;color:#17633d;border:1px solid #a9d8b8}.safety .big{font-size:20px}.pill{display:inline-block;background:#edf2ed;color:#435249;border-radius:99px;padding:4px 9px;font-size:12px;margin:3px}.trigger{background:#ffd6db;color:#8f1725;border-radius:4px;padding:1px 3px;font-weight:800}.ingredient{line-height:1.8}.group-title{font-weight:750;margin:20px 0 9px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choice{display:flex;align-items:center;gap:9px;border:1px solid var(--line);padding:11px;border-radius:12px;background:#fff;font-size:14px}.choice input{accent-color:#147d52;width:17px;height:17px}.choice small{display:block;color:var(--muted);font-size:11px}.switchrow{display:flex;justify-content:space-between;align-items:center;gap:14px}.switch{appearance:none;width:46px;height:27px;border-radius:30px;background:#c7d0c9;position:relative;flex:none;transition:.2s}.switch:checked{background:#168052}.switch:before{content:"";position:absolute;width:21px;height:21px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}.switch:checked:before{transform:translateX(19px)}.notice{font-size:12px;background:#fff8e9;border:1px solid #f1dfb8;padding:12px;border-radius:12px;color:#684a16;margin-top:14px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px max(16px,calc((100vw - 720px)/2)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:5}.bottom button{background:none;border:0;color:#6b776f;font-size:12px;font-weight:700;padding:5px 16px}.bottom button.active{color:#126b49}.bottom .ico{font-size:20px;display:block}.resulthead{display:flex;gap:12px;align-items:center}.resulthead img{width:64px;height:64px;object-fit:contain;border:1px solid var(--line);border-radius:10px}.resulthead h3{margin:0}.hidden{display:none!important}.loading{opacity:.6;pointer-events:none}.testbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chipbtn{background:#f1f5f1;color:#1b5038;border:1px solid #cbd9ce;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:650}
+@media(min-width:620px){.page{padding:26px 30px}.choices{grid-template-columns:1fr 1fr 1fr}.top{padding:25px 30px}}
+</style></head>
+<body><main class="app">
+<header class="top"><div class="brand">Trygg<span>Tallrik</span> <span style="font-size:12px;color:#c8d6cf;font-weight:500">NORDIC FOOD CHECK</span></div><div class="sub">Skanna streckkoder · kontrollera allergener · fatta tryggare val</div><div class="tabs"><button class="tab active" data-tab="scan">Skanna</button><button class="tab" data-tab="profile">Min profil</button></div></header>
+<section class="page">
+<div class="view active" id="scan">
+<h1 class="h">Är den här säker för dig?</h1><p class="muted">Skanna en EAN-streckkod eller skriv in numret manuellt.</p>
+<div class="scanbox"><div class="scanicon">▥</div><strong>Skanna produktens streckkod</strong><p class="muted">Håll streckkoden stilla i kamerarutan.</p><button class="primary" id="startCam">Öppna kameran</button><video id="video" class="camera" playsinline muted></video><p class="small" id="camStatus"></p></div>
+<div class="card">
+  <label for="barcode"><strong>EAN-13 / EAN-8</strong></label>
+  <div class="row" style="margin-top:9px">
+    <input id="barcode" class="field" inputmode="numeric" placeholder="t.ex. 5000111011220" maxlength="13">
+    <button class="secondary" id="lookup">Sök</button>
+  </div>
+  <p class="small">Streckkoden används för att slå upp produktinformation i Open Food Facts.</p>
+  <div class="testbar">
+    <button type="button" class="chipbtn" id="testWorcestershire">Testa Worcestershiresås (utan taggar)</button>
+    <button type="button" class="chipbtn" id="testWorcestershireLive">Slå upp Lea &amp; Perrins (EAN)</button>
+  </div>
+</div>
+<div id="result"></div>
+<div class="notice"><strong>Viktigt:</strong> Databasen kan vara ofullständig eller felaktig. Kontrollera alltid den fysiska svenska förpackningen, ingrediensförteckningen och allergeninformationen innan du äter produkten. Vid celiaki eller allergi: lita aldrig enbart på skannern.</div>
+</div>
+<div class="view" id="profile">
+<h1 class="h">Min matprofil</h1><p class="muted">Välj det du behöver undvika. Profilen sparas lokalt på den här enheten.</p>
+<div class="card"><div class="switchrow"><div><strong>Räkna “kan innehålla spår av” som risk</strong><div class="muted">På = spår ger gul varning. Av = visas som information.</div></div><input class="switch" type="checkbox" id="traceToggle" checked></div></div>
+<div id="allergenGroups"></div>
+<div class="notice">Termerna matchas på svenska, norska, danska och engelska (inklusive maltprodukter som malteddik, maltvinäger, malt vinegar och maltextrakt). “Ren havre” och märkningen “glutenfri” behandlas som undantag för havre i celiakikontrollen. Skannern kan inte bedöma individuell tolerans eller garantera frånvaro av kontaminering.</div>
+<button class="primary" id="saveProfile">Spara profil</button><p class="small" id="saveStatus"></p>
+</div>
+</section>
+<nav class="bottom"><button class="active" data-tab="scan"><span class="ico">▥</span>Skanna</button><button data-tab="profile"><span class="ico">♡</span>Min profil</button></nav>
+</main>
+<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script>
+const groups=[
+  {
+    id:'gluten',
+    sv:'Celiaki / gluten',
+    en:'Celiac / gluten',
+    terms:[
+      // Svenska
+      'bygg','vete','vetemjöl','vetestärkelse','korn','råg','dinkel','durum','semolina','mannagryn','havre',
+      // Norska
+      'rug','hvete',
+      // Danska
+      'byg','hvede',
+      // Engelska
+      'wheat','barley','rye','spelt','oats','oat',
+      // Maltprodukter
+      'malteddik','maltvinäger','malt vinegar','maltextrakt','malt extract'
+    ],
+    // Korta ord som kräver ordgräns i början för att undvika t.ex. danska "frugt" -> "rug"
+    wordStartOnly:['byg','rug','rye','oat']
+  },
+  {id:'lactose',sv:'Laktosintolerans',en:'Lactose intolerance',terms:['laktos','lactose','mjölksocker'],allow:['laktosfri','lactose-free','lactose free']},
+  {id:'milk',sv:'Mjölkproteinallergi',en:'Milk protein allergy',terms:['mjölk','milk','vassle','whey','kasein','casein','mjölkpulver','milk powder','grädde','cream','smör','butter','ost','cheese']},
+  {id:'eggs',sv:'Ägg',en:'Eggs',terms:['ägg','egg','albumin','ovalbumin','äggvita','äggula']},
+  {id:'peanuts',sv:'Jordnötter',en:'Peanuts',terms:['jordnöt','peanut','groundnut']},
+  {id:'nuts',sv:'Trädnötter',en:'Tree nuts',terms:['mandel','almond','hasselnöt','hazelnut','valnöt','walnut','cashew','pistage','pistachio','pekannöt','pecan','paranöt','brazil nut','macadamia']},
+  {id:'soy',sv:'Soja',en:'Soy',terms:['soja','soy','soya','sojalecitin','soy lecithin']},
+  {id:'fish',sv:'Fisk',en:'Fish',terms:['fisk','fish','lax','salmon','torsk','cod','tonfisk','tuna','ansjovis','ansjos','anchovy','anchovies']},
+  {id:'shellfish',sv:'Skaldjur',en:'Crustaceans',terms:['skaldjur','kräftdjur','crustacean','räka','shrimp','prawn','krabba','crab','hummer','lobster']},
+  {id:'sesame',sv:'Sesam',en:'Sesame',terms:['sesam','sesame','tahini']},
+  {id:'mustard',sv:'Senap',en:'Mustard',terms:['senap','mustard']},
+  {id:'celery',sv:'Selleri',en:'Celery',terms:['selleri','celery','celleri']},
+  {id:'lupin',sv:'Lupin',en:'Lupin',terms:['lupin']},
+  {id:'sulphites',sv:'Svaveldioxid / sulfiter',en:'Sulphites',terms:['svaveldioxid','sulf(it|id)','sulphite','sulfite','e220','e221','e222','e223','e224','e225','e226','e227','e228']}
+];
+
+const defaultProfile={selected:['gluten'],traces:true};
+let profile=JSON.parse(localStorage.getItem('tryggtallrik-profile')||'null')||defaultProfile;
+const $=id=>document.getElementById(id);
+
+function renderProfile(){
+  $('allergenGroups').innerHTML=groups.map(g=>`<div class="group-title">${g.sv} <span class="muted">/ ${g.en}</span></div><label class="choice"><input type="checkbox" data-allergen="${g.id}" ${profile.selected.includes(g.id)?'checked':''}><span><strong>${g.sv}</strong><small>${g.en}</small></span></label>`).join('');
+  $('traceToggle').checked=profile.traces;
+}
+function save(){
+  profile.selected=[...document.querySelectorAll('[data-allergen]:checked')].map(x=>x.dataset.allergen);
+  profile.traces=$('traceToggle').checked;
+  localStorage.setItem('tryggtallrik-profile',JSON.stringify(profile));
+  $('saveStatus').textContent='Profilen är sparad på den här enheten.';
+}
+renderProfile();
+$('saveProfile').onclick=save;
+
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.tab));
+  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===b.dataset.tab));
+});
+
+// Behåller nordiska bokstäver (åäöæø) så att t.ex. "råg" inte blir "rag"
+const norm=s=>(s||'').toLocaleLowerCase('sv');
+const normAscii=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const escapeRegExp=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+
+function buildTermRegex(term, wordStartOnlyList){
+  const t = norm(term);
+  if(t.includes('(')) return new RegExp(t, 'gi');
+  const escaped = escapeRegExp(t).replace(/\s+/g, '\\s+');
+  if((wordStartOnlyList||[]).includes(t)){
+    return new RegExp(`(^|[^a-zåäöæø])(${escaped})`, 'gi');
+  }
+  return new RegExp(`(${escaped})`, 'gi');
+}
+
+function tagMatches(tags,g){
+  const all=(tags||[]).map(normAscii).join(' ');
+  const map={
+    gluten:['gluten','wheat','barley','rye','spelt','cereals-containing-gluten','vete','korn','rag','bygg','byg','rug','hvete','hvede','dinkel','malt'],
+    lactose:['milk','lactose','mjolk'],
+    milk:['milk','mjolk'],
+    eggs:['egg','agg'],
+    peanuts:['peanut','jordnot'],
+    nuts:['nuts','almond','hazelnut','walnut','cashew','pistachio','pecan','brazil-nut','macadamia'],
+    soy:['soy','soya'],
+    fish:['fish','fisk'],
+    shellfish:['crustacean','mollusc','shellfish','shrimp'],
+    sesame:['sesame'],
+    mustard:['mustard'],
+    celery:['celery'],
+    lupin:['lupin'],
+    sulphites:['sulphite','sulfite','sulphur-dioxide']
+  };
+  return (map[g.id]||[]).some(t=>all.includes(t));
+}
+
+function findHits(text,g){
+  const hay = norm(text);
+  let matched = g.terms.filter(t => {
+    const rx = buildTermRegex(t, g.wordStartOnly);
+    return rx.test(hay);
+  });
+
+  if(g.id==='gluten'){
+    if(/\bren havre\b|\bpure oats?\b|\bglutenfri[a-z]* havre\b/.test(hay)){
+      matched = matched.filter(t=>!['havre','oats','oat'].includes(t));
+    }
+    if(/\bglutenfri\b|\bgluten-free\b|\bgluten free\b/.test(hay)){
+      matched = matched.filter(t=>!['havre','oats','oat'].includes(t));
+    }
+  }
+  if(g.allow && g.allow.some(a=>hay.includes(norm(a)))){
+    matched = matched.filter(t=>!['laktos','lactose','mjölksocker'].includes(t));
+  }
+  return [...new Set(matched)];
+}
+
+function escapeHtml(s){
+  return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function highlight(text, hitEntries){
+  if(!text) return 'Ingen ingrediensförteckning finns i databasen.';
+  if(!hitEntries.length) return escapeHtml(text);
+
+  // Samla unika termer, längst först så att t.ex. "malteddik" och "maltvinäger" markeras som helhet
+  const uniqueMap = new Map();
+  hitEntries.forEach(({term, wordStartOnly})=>{
+    const key = norm(term);
+    if(!uniqueMap.has(key)) uniqueMap.set(key, {term, wordStartOnly});
+  });
+  const sorted = [...uniqueMap.values()].sort((a,b)=>b.term.length - a.term.length);
+
+  // Skapa intervall på råtexten för att undvika att matcha inuti <mark>-taggar
+  const ranges = [];
+  sorted.forEach(({term, wordStartOnly})=>{
+    const rx = buildTermRegex(term, wordStartOnly);
+    let m;
+    while((m = rx.exec(text)) !== null){
+      let start = m.index;
+      let matchText = m[0];
+      if((wordStartOnly||[]).includes(norm(term)) && m[1]){
+        start += m[1].length;
+        matchText = m[2];
+      }
+      const end = start + matchText.length;
+      if(end > start) ranges.push([start, end]);
+      if(m.index === rx.lastIndex) rx.lastIndex++;
+    }
+  });
+
+  if(!ranges.length) return escapeHtml(text);
+
+  // Slå ihop överlappande intervall
+  ranges.sort((a,b)=>a[0]-b[0] || b[1]-a[1]);
+  const merged = [ranges[0]];
+  for(let i=1;i<ranges.length;i++){
+    const prev = merged[merged.length-1];
+    const curr = ranges[i];
+    if(curr[0] <= prev[1]){
+      prev[1] = Math.max(prev[1], curr[1]);
+    } else {
+      merged.push(curr);
+    }
+  }
+
+  let out = '';
+  let cursor = 0;
+  merged.forEach(([start, end])=>{
+    out += escapeHtml(text.slice(cursor, start));
+    out += '<mark class="trigger">' + escapeHtml(text.slice(start, end)) + '</mark>';
+    cursor = end;
+  });
+  out += escapeHtml(text.slice(cursor));
+  return out;
+}
+
+async function fetchProduct(code){
+  if(!/^\d{8}$|^\d{13}$/.test(code)){alert('Ange en giltig EAN-8 eller EAN-13 (8 eller 13 siffror).');return}
+  $('result').innerHTML='<div class="card">Söker produkt…</div>';
+  const fields='product_name,product_name_sv,brands,image_front_small_url,allergens_tags,traces_tags,labels_tags,ingredients_text_sv,ingredients_text_no,ingredients_text_nb,ingredients_text_da,ingredients_text_en,ingredients_text,ingredients_analysis_tags';
+  let data=null,source='';
+  for(const host of ['https://se.openfoodfacts.org','https://world.openfoodfacts.org']){
+    try{
+      let r=await fetch(`${host}/api/v2/product/${code}.json?fields=${fields}`,{headers:{'User-Agent':'TryggTallrik/1.0 (web app)'}});
+      if(!r.ok)continue;
+      let j=await r.json();
+      if(j.status===1&&j.product){data=j.product;source=host;break}
+    }catch(e){}
+  }
+  if(!data){
+    $('result').innerHTML='<div class="card"><strong>Produkten hittades inte</strong><p class="muted">Ingen träff i svenska eller globala Open Food Facts. Kontrollera numret eller läs förpackningen manuellt.</p></div>';
+    return;
+  }
+  showResult(data,source,code);
+}
+
+function showResult(p,source,code){
+  const ingredient =
+    p.ingredients_text_sv ||
+    p.ingredients_text_no ||
+    p.ingredients_text_nb ||
+    p.ingredients_text_da ||
+    p.ingredients_text ||
+    p.ingredients_text_en ||
+    '';
+
+  const allergenTags=p.allergens_tags||[], traceTags=p.traces_tags||[], labels=p.labels_tags||[];
+  const chosen=groups.filter(g=>profile.selected.includes(g.id));
+
+  let definite=[], trace=[], hitEntries=[];
+  chosen.forEach(g=>{
+    const tag = tagMatches(allergenTags, g);
+    const words = findHits(ingredient, g);
+    if(tag || words.length){
+      definite.push({g, words, tag});
+      words.forEach(w => hitEntries.push({term: w, wordStartOnly: g.wordStartOnly}));
+    }
+    const tr = tagMatches(traceTags, g);
+    if(tr) trace.push(g);
+  });
+
+  const missingData = !ingredient.trim() && allergenTags.length === 0;
+  const traceRisk = trace.length && profile.traces;
+
+  let status = definite.length ? 'red' : (traceRisk || missingData) ? 'yellow' : 'green';
+  let title =
+    status==='red' ? 'Olämplig – matchande allergen' :
+    missingData ? 'Ofullständig produktdata – kontrollera själv' :
+    status==='yellow' ? 'Kontrollera spårinformation' :
+    'Inga valda allergener hittades';
+
+  let desc =
+    status==='red' ? 'Databasen anger eller ingredienslistan innehåller en matchning för din profil.' :
+    missingData ? 'Produkten saknar ingrediensförteckning och allergen-taggar i databasen. Läs alltid på förpackningen.' :
+    status==='yellow' ? 'Produkten har spårinformation som matchar din profil.' :
+    'Inga matchningar hittades i tillgängliga produktuppgifter. Det är inte en garanti för att produkten är säker.';
+
+  const name = p.product_name_sv || p.product_name || 'Okänd produkt';
+
+  let html=`<div class="card"><div class="resulthead">${p.image_front_small_url?`<img src="${escapeHtml(p.image_front_small_url)}" alt="">`:''}<div><h3>${escapeHtml(name)}</h3><div class="muted">${escapeHtml(p.brands||'')} · EAN ${escapeHtml(code)}</div></div></div><div class="safety ${status}"><div class="big">${status==='red'?'🔴':status==='yellow'?'🟡':'🟢'} ${title}</div><div style="font-weight:500;margin-top:5px">${desc}</div></div>`;
+
+  if(definite.length){
+    html+=`<strong>Matchningar i din profil</strong><ul>${definite.map(x=>`<li>${x.g.sv} / ${x.g.en}${x.tag?' – finns i allergenmärkningen':''}${x.words.length?' – ingrediensterm: <strong>'+escapeHtml(x.words.join(', '))+'</strong>':''}</li>`).join('')}</ul>`;
+  }
+  if(trace.length){
+    html+=`<strong>Spårinformation</strong><p>${trace.map(g=>g.sv).join(', ')} ${profile.traces?'– räknas som varning i din profil.':'– visas som information (spårvarning avstängd).'}</p>`;
+  }
+
+  html+=`<div class="group-title">Ingredienser</div><div class="ingredient">${highlight(ingredient, hitEntries)}</div>`;
+  html+=`<div class="group-title">Databasuppgifter</div><div class="small">Allergen-taggar: ${escapeHtml(allergenTags.join(', ')||'saknas')}<br>Spår-taggar: ${escapeHtml(traceTags.join(', ')||'saknas')}<br>Märkningar: ${escapeHtml(labels.join(', ')||'saknas')}<br>Källa: ${escapeHtml(source.replace('https://',''))}</div>`;
+  html+=`<div class="notice"><strong>Kontrollera alltid den fysiska svenska förpackningen.</strong> Recept och märkning kan ändras, och Open Food Facts kan sakna eller innehålla felaktiga uppgifter.</div></div>`;
+
+  $('result').innerHTML=html;
+}
+
+$('lookup').onclick=()=>fetchProduct($('barcode').value.trim());
+$('barcode').addEventListener('keydown',e=>{if(e.key==='Enter')fetchProduct($('barcode').value.trim())});
+
+// Snabbtest för Worcestershiresås utan allergen-taggar i Open Food Facts
+$('testWorcestershire').onclick=()=>{
+  const mockWorcestershire = {
+    product_name_sv: 'Lea & Perrins Worcestershire Sauce (test utan allergen-taggar)',
+    brands: 'Lea & Perrins',
+    allergens_tags: [],
+    traces_tags: [],
+    labels_tags: [],
+    ingredients_text_sv: 'Malteddik (av bygg), spriteddik, melass, socker, salt, ansjovis (fisk), tamarindextrakt, lök, vitlök, kryddor, aromer. (EN: Malt vinegar from barley)'
+  };
+  showResult(mockWorcestershire, 'lokalt-testfall', '5000111011220');
+};
+
+$('testWorcestershireLive').onclick=()=>{
+  $('barcode').value = '5000111011220';
+  fetchProduct('5000111011220');
+};
+
+let stream=null,reader=null,scanControls=null;
+$('startCam').onclick=async()=>{
+  if(!window.ZXing){$('camStatus').textContent='Streckkodsbiblioteket kunde inte laddas. Kontrollera internetanslutningen och försök igen.';return}
+  try{
+    $('camStatus').textContent='Begär åtkomst till kameran…';
+    $('video').style.display='block';
+    reader=new ZXing.BrowserMultiFormatReader();
+    scanControls=await reader.decodeFromVideoDevice(
+      undefined,
+      $('video'),
+      (result,err)=>{
+        if(result){
+          const raw=result.getText();
+          stopCamera();
+          $('barcode').value=raw;
+          fetchProduct(raw);
+        }
+      }
+    );
+    $('camStatus').textContent='Kamera aktiv – rikta mot streckkoden.';
+  }catch(e){
+    stopCamera();
+    $('camStatus').textContent='Kunde inte starta kameran. Kontrollera att Safari har kameraåtkomst och att sidan öppnas via HTTPS. Du kan också skriva in EAN-numret manuellt.';
+  }
+};
+function stopCamera(){
+  if(scanControls){try{scanControls.stop()}catch(e){}scanControls=null}
+  if(reader){try{reader.reset()}catch(e){}reader=null}
+  const video=$('video');
+  if(video.srcObject){video.srcObject.getTracks().forEach(t=>t.stop());video.srcObject=null}
+  video.style.display='none';
+  $('camStatus').textContent='';
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCamera()});
+</script></body></html>
